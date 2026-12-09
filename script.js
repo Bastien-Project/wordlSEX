@@ -1,3 +1,25 @@
+document.addEventListener("DOMContentLoaded", function () {
+
+    const humourGate = document.getElementById("humourGate");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+
+    // Si déjà validé auparavant → ne pas afficher
+    if (localStorage.getItem("humourValidated") === "true") {
+        humourGate.style.display = "none";
+    }
+
+    yesBtn.addEventListener("click", function () {
+        localStorage.setItem("humourValidated", "true");
+        humourGate.style.display = "none";
+    });
+
+    noBtn.addEventListener("click", function () {
+        window.location.href = "https://fr.wikihow.com/accepter-le-fait-que-je-n%27ai-aucun-sens-de-l%27humour";
+    });
+
+});
+
 // ====== TES MOTS À TROUVER : modifie cette liste ======
 const wordToFind = ["PIANO", "CHIEN", "LIVRE", "ROSE", "TRAIN"];
 // ======================================================
